@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wali Bank | Dashboard</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+    
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Dashboard Styles */
+        .dashboard-body {
+            background: var(--wali-black);
+            color: white;
+            font-family: var(--font-primary);
+        }
+        
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .dashboard-sidebar {
+            width: 280px;
+            background: rgba(10, 10, 31, 0.95);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(201, 164, 91, 0.2);
+            padding: 30px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(201, 164, 91, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+        
+        .sidebar-logo-eye {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .sidebar-logo-eye::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--wali-black);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .sidebar-logo span {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .sidebar-user {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid rgba(201, 164, 91, 0.2);
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--wali-gold);
+        }
+        
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .user-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .sidebar-nav {
+            padding: 20px 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: rgba(201, 164, 91, 0.1);
+            color: var(--wali-gold);
+            padding-left: 25px;
+        }
+        
+        .nav-item.active {
+            background: rgba(201, 164, 91, 0.1);
+            color: var(--wali-gold);
+            border-left-color: var(--wali-gold);
+        }
+        
+        .nav-item i {
+            width: 20px;
+            font-size: 18px;
+        }
+        
+        /* Main Content */
+        .dashboard-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .header-title h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .header-title p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .header-action {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(201, 164, 91, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .header-action:hover {
+            background: rgba(201, 164, 91, 0.1);
+            border-color: var(--wali-gold);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: var(--wali-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--wali-black);
+            font-weight: 600;
+        }
+        
+        /* Balance Cards */
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .balance-card {
+            background: rgba(10, 10, 31, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 164, 91, 0.3);
+            border-radius: 30px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .balance-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--wali-gold);
+            box-shadow: var(--shadow-cosmic);
+        }
+        
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .balance-currency {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .currency-flag {
+            font-size: 24px;
+        }
+        
+        .currency-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .balance-apy {
+            background: rgba(0, 255, 135, 0.1);
+            color: #00ff87;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .balance-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .balance-available {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        .balance-action {
+            color: var(--wali-gold);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .balance-action:hover {
+            gap: 5px;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--wali-gold);
+        }
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .action-card {
+            background: rgba(10, 10, 31, 0.3);
+            border: 1px solid rgba(201, 164, 91, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .action-card:hover {
+            background: rgba(201, 164, 91, 0.1);
+            border-color: var(--wali-gold);
+            transform: translateY(-5px);
+        }
+        
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(201, 164, 91, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 24px;
+            color: var(--wali-gold);
+            transition: all 0.3s ease;
+        }
+        
+        .action-card:hover .action-icon {
+            background: var(--wali-gold);
+            color: var(--wali-black);
+        }
+        
+        .action-card span {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Recent Transactions */
+        .transactions-card {
+            background: rgba(10, 10, 31, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 164, 91, 0.3);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .transactions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .view-all {
+            color: var(--wali-gold);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .transaction-item:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .transaction-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .transaction-icon.incoming {
+            background: rgba(0, 255, 135, 0.1);
+            color: #00ff87;
+        }
+        
+        .transaction-icon.outgoing {
+            background: rgba(255, 68, 68, 0.1);
+            color: #ff4444;
+        }
+        
+        .transaction-icon.crypto {
+            background: rgba(201, 164, 91, 0.1);
+            color: var(--wali-gold);
+        }
+        
+        .transaction-details {
+            flex: 1;
+        }
+        
+        .transaction-details h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .transaction-details p {
+            font-size: 12px;
+            opacity: 0.7;
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+        }
+        
+        .transaction-amount.positive {
+            color: #00ff87;
+        }
+        
+        .transaction-amount.negative {
+            color: #ff4444;
+        }
+        
+        /* IBAN Cards */
+        .iban-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .iban-mini-card {
+            background: rgba(10, 10, 31, 0.3);
+            border: 1px solid rgba(201, 164, 91, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .iban-mini-card:hover {
+            border-color: var(--wali-gold);
+        }
+        
+        .iban-mini-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .iban-mini-flag {
+            font-size: 20px;
+        }
+        
+        .iban-mini-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .iban-mini-code {
+            font-family: monospace;
+            font-size: 14px;
+            background: rgba(0,0,0,0.3);
+            padding: 8px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .iban-mini-holder {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .verified-badge {
+            color: #00ff87;
+            font-size: 12px;
+        }
+        
+        .btn-copy-mini {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--wali-gold);
+            border-radius: 30px;
+            color: var(--wali-gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+        }
+        
+        .btn-copy-mini:hover {
+            background: var(--wali-gold);
+            color: var(--wali-black);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .balance-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .iban-mini-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .dashboard-main {
+                margin-left: 0;
+            }
+            
+            .balance-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+    <!-- Background Cósmico -->
+    <div class="cosmic-bg">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+    </div>
+    
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="../../index.html" class="sidebar-logo">
+                    <div class="sidebar-logo-eye"></div>
+                    <span>WALI BANK</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Maria+Santos&background=C9A45B&color=fff" alt="User">
+                </div>
+                <div class="user-info">
+                    <h4>Maria Santos</h4>
+                    <p>Wali One • maria@email.com</p>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="accounts.html" class="nav-item">
+                    <i class="fas fa-wallet"></i>
+                    <span>Contas</span>
+                </a>
+                <a href="ibans.html" class="nav-item">
+                    <i class="fas fa-globe"></i>
+                    <span>IBANs</span>
+                </a>
+                <a href="cards.html" class="nav-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Cartões</span>
+                </a>
+                <a href="transfers.html" class="nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Transferências</span>
+                </a>
+                <a href="crypto.html" class="nav-item">
+                    <i class="fas fa-coins"></i>
+                    <span>Cripto</span>
+                </a>
+                <a href="investments.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Investimentos</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="support.html" class="nav-item">
+                    <i class="fas fa-headset"></i>
+                    <span>Suporte</span>
+                </a>
+                <a href="#" onclick="logout()" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="header-title">
+                    <h1>Olá, Maria! 👋</h1>
+                    <p>Bem-vinda de volta ao Wali Bank</p>
+                </div>
+                <div class="header-actions">
+                    <a href="notifications.html" class="header-action">
+                        <i class="far fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </a>
+                    <a href="settings.html" class="header-action">
+                        <i class="fas fa-cog"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Balance Cards -->
+            <div class="balance-grid">
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <div class="balance-currency">
+                            <span class="currency-flag">🇺🇸</span>
+                            <span class="currency-name">USD</span>
+                        </div>
+                        <span class="balance-apy">10% APY</span>
+                    </div>
+                    <div class="balance-amount">$ 12.345,67</div>
+                    <div class="balance-details">
+                        <span class="balance-available">Disponível</span>
+                        <a href="accounts.html" class="balance-action">Ver detalhes →</a>
+                    </div>
+                </div>
+                
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <div class="balance-currency">
+                            <span class="currency-flag">🇪🇺</span>
+                            <span class="currency-name">EUR</span>
+                        </div>
+                        <span class="balance-apy">IBAN</span>
+                    </div>
+                    <div class="balance-amount">€ 8.901,23</div>
+                    <div class="balance-details">
+                        <span class="balance-available">Disponível</span>
+                        <a href="accounts.html" class="balance-action">Ver detalhes →</a>
+                    </div>
+                </div>
+                
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <div class="balance-currency">
+                            <span class="currency-flag">🇬🇧</span>
+                            <span class="currency-name">GBP</span>
+                        </div>
+                        <span class="balance-apy">IBAN</span>
+                    </div>
+                    <div class="balance-amount">£ 4.567,89</div>
+                    <div class="balance-details">
+                        <span class="balance-available">Disponível</span>
+                        <a href="accounts.html" class="balance-action">Ver detalhes →</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2 class="section-title">
+                    <i class="fas fa-bolt"></i>
+                    Ações rápidas
+                </h2>
+                <div class="actions-grid">
+                    <a href="transfers.html" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <span>Enviar</span>
+                    </a>
+                    <a href="ibans.html" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-inbox"></i>
+                        </div>
+                        <span>Receber</span>
+                    </a>
+                    <a href="cards.html" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <span>Cartões</span>
+                    </a>
+                    <a href="crypto.html" class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <span>Cripto</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Recent Transactions -->
+            <div class="transactions-card">
+                <div class="transactions-header">
+                    <h2 class="section-title" style="margin-bottom: 0;">
+                        <i class="fas fa-history"></i>
+                        Movimentações recentes
+                    </h2>
+                    <a href="transactions.html" class="view-all">Ver todas →</a>
+                </div>
+                
+                <div class="transactions-list">
+                    <div class="transaction-item">
+                        <div class="transaction-icon incoming">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>Recebido de João Silva</h4>
+                            <p>IBAN Transfer • Agora mesmo</p>
+                        </div>
+                        <div class="transaction-amount positive">+ € 250,00</div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="transaction-icon outgoing">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>Pagamento com cartão</h4>
+                            <p>Amazon UK • 2 horas atrás</p>
+                        </div>
+                        <div class="transaction-amount negative">- £ 89,99</div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="transaction-icon crypto">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>Compra de Bitcoin</h4>
+                            <p>Carteira on-chain • Ontem</p>
+                        </div>
+                        <div class="transaction-amount">0,0012 BTC</div>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <div class="transaction-icon incoming">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>Rendimento 10% APY</h4>
+                            <p>Creditado automaticamente • Ontem</p>
+                        </div>
+                        <div class="transaction-amount positive">+ $ 3,42</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- IBANs -->
+            <div>
+                <h2 class="section-title">
+                    <i class="fas fa-globe"></i>
+                    Seus IBANs
+                </h2>
+                <div class="iban-mini-grid">
+                    <div class="iban-mini-card">
+                        <div class="iban-mini-header">
+                            <span class="iban-mini-flag">🇪🇺</span>
+                            <span class="iban-mini-title">Euro IBAN</span>
+                        </div>
+                        <div class="iban-mini-code">DE12 3456 7890 1234 5678 90</div>
+                        <div class="iban-mini-holder">
+                            <span>Maria Santos</span>
+                            <span class="verified-badge"><i class="fas fa-check-circle"></i> Verificado</span>
+                        </div>
+                        <button class="btn-copy-mini" onclick="copyToClipboard('DE12345678901234567890')">
+                            <i class="far fa-copy"></i> Copiar IBAN
+                        </button>
+                    </div>
+                    
+                    <div class="iban-mini-card">
+                        <div class="iban-mini-header">
+                            <span class="iban-mini-flag">🇬🇧</span>
+                            <span class="iban-mini-title">Libra IBAN</span>
+                        </div>
+                        <div class="iban-mini-code">GB12 3456 7890 1234 5678 90</div>
+                        <div class="iban-mini-holder">
+                            <span>Maria Santos</span>
+                            <span class="verified-badge"><i class="fas fa-check-circle"></i> Verificado</span>
+                        </div>
+                        <button class="btn-copy-mini" onclick="copyToClipboard('GB12345678901234567890')">
+                            <i class="far fa-copy"></i> Copiar IBAN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Floating Eye -->
+    <div class="floating-eye-container" style="bottom: 30px; right: 30px;">
+        <a href="../../index.html" class="floating-eye">
+            <div class="eye-outer">
+                <div class="eye-inner">
+                    <div class="eye-pupil-big"></div>
+                </div>
+            </div>
+        </a>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="../../js/main.js"></script>
+    <script src="../../js/auth.js"></script>
+</body>
+</html>

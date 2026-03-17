@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WALI BANK | O banco mais lindo do mundo</title>
+    
+    <!-- META TAGS -->
+    <meta name="description" content="Wali Bank - Experiência bancária nunca vista. Efeitos surreais, zero tarifas, contas globais.">
+    <meta name="keywords" content="banco, design incrível, efeitos 3D, cartões de cerâmica">
+    <meta name="author" content="Wali Bank">
+    
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+    
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS (ANIMATE ON SCROLL) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS PRINCIPAL -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* EFEITO DE CARREGAMENTO */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #030014;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+        
+        .loading-eye {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #C9A45B, #FFD700);
+            border-radius: 50%;
+            position: relative;
+            animation: pulseGlow 2s infinite;
+        }
+        
+        .loading-eye::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #030014;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: eyeMove 3s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 30px #C9A45B; }
+            50% { box-shadow: 0 0 80px #FFD700; }
+        }
+        
+        @keyframes eyeMove {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-30%, -50%) scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- TELA DE CARREGAMENTO -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-eye"></div>
+    </div>
+
+    <!-- BACKGROUND CÓSMICO -->
+    <div class="cosmic-bg">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="aurora"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- HEADER FLUTUANTE -->
+    <header class="header glass-header" id="header">
+        <div class="container header-container">
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <div class="logo-eye" id="logoEye">
+                        <div class="eye-pupil" id="eyePupil"></div>
+                    </div>
+                    <span class="logo-text">WALI<span class="logo-accent">BANK</span></span>
+                </a>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link active" data-hover="🏠">Início</a></li>
+                    <li class="nav-item"><a href="pages/public/features.html" class="nav-link" data-hover="✨">Recursos</a></li>
+                    <li class="nav-item"><a href="pages/public/pricing.html" class="nav-link" data-hover="💎">Preços</a></li>
+                    <li class="nav-item"><a href="pages/public/about.html" class="nav-link" data-hover="📿">Sobre</a></li>
+                    <li class="nav-item"><a href="pages/public/blog.html" class="nav-link" data-hover="📖">Blog</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="language-selector">
+                    <button class="lang-btn" id="langBtn">
+                        <span class="fi fi-ao"></span>
+                        <span>PT</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <a href="?lang=pt"><span class="fi fi-ao"></span> Português</a>
+                        <a href="?lang=en"><span class="fi fi-gb"></span> English</a>
+                        <a href="?lang=fr"><span class="fi fi-fr"></span> Français</a>
+                        <a href="?lang=es"><span class="fi fi-es"></span> Español</a>
+                    </div>
+                </div>
+
+                <a href="pages/auth/login.html" class="btn-outline">Entrar</a>
+                <a href="pages/auth/signup.html" class="btn-primary">
+                    <span class="btn-text">☥ Abrir conta</span>
+                    <span class="btn-glow"></span>
+                </a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION COM EFEITOS 3D -->
+        <section class="hero">
+            <div class="hero-background">
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                    <div class="shape shape-4"></div>
+                </div>
+            </div>
+
+            <div class="container hero-container">
+                <div class="hero-content" data-aos="fade-right" data-aos-duration="1500">
+                    <div class="hero-badge">
+                        <span class="badge-glow">⚡ O BANCO MAIS LINDO DO MUNDO</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Wali Bank</span>
+                    </h1>
+
+                    <h2 class="hero-subtitle">O banco com alma</h2>
+
+                    <p class="hero-description">
+                        Zero tarifas • Contas globais • Cripto nativo<br>
+                        <span class="highlight">10% APY em dólar • Cartões de cerâmica</span>
+                    </p>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="statUsers">0</span>
+                            <span class="stat-label">Usuários</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="statCountries">0</span>
+                            <span class="stat-label">Países</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="statFees">0</span>
+                            <span class="stat-label">Tarifas</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="pages/auth/signup.html" class="btn-primary btn-large">
+                            <i class="fas fa-rocket"></i> Abrir conta gratuita
+                            <span class="btn-glow"></span>
+                        </a>
+                        <a href="pages/public/features.html" class="btn-outline btn-large">
+                            <i class="fas fa-play"></i> Ver recursos
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual" data-aos="fade-left" data-aos-duration="1500">
+                    <!-- CARTÃO 3D INTERATIVO -->
+                    <div class="card-3d-container" id="card3DContainer">
+                        <div class="card-3d" id="card3D">
+                            <div class="card-face card-front">
+                                <div class="card-chip"></div>
+                                <div class="card-number">**** **** **** 1234</div>
+                                <div class="card-holder">MARIA F. SANTOS</div>
+                                <div class="card-expiry">12/28</div>
+                                <div class="card-logo">WALI</div>
+                                <div class="card-type">
+                                    <i class="fab fa-cc-visa"></i>
+                                </div>
+                                <div class="card-glow"></div>
+                            </div>
+                            <div class="card-face card-back">
+                                <div class="card-strip"></div>
+                                <div class="card-signature"></div>
+                                <div class="card-cvv">***</div>
+                                <div class="card-info">Ceramic Edition</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ELEMENTOS FLUTUANTES -->
+                    <div class="floating-elements">
+                        <div class="float-item item-1"><i class="fas fa-coins"></i></div>
+                        <div class="float-item item-2"><i class="fas fa-globe"></i></div>
+                        <div class="float-item item-3"><i class="fas fa-shield-alt"></i></div>
+                        <div class="float-item item-4"><i class="fas fa-bolt"></i></div>
+                        <div class="float-item item-5"><i class="fas fa-gem"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OLHO QUE SEGUE O MOUSE -->
+            <div class="floating-eye-container">
+                <div class="floating-eye" id="floatingEye">
+                    <div class="eye-outer">
+                        <div class="eye-inner">
+                            <div class="eye-pupil-big" id="bigEyePupil"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE FEATURES COM CARDS 3D -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">
+                    <span class="gradient-text">Recursos</span> que você nunca viu
+                </h2>
+
+                <div class="features-grid">
+                    <!-- Feature 1: IBAN -->
+                    <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
+                        <div class="feature-icon-3d">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>IBAN Internacional</h3>
+                        <p>Receba dinheiro como local em 36 países com seu nome no IBAN</p>
+                        <div class="feature-demo">
+                            <div class="iban-demo">
+                                <small>DE12 3456 7890 1234 5678 90</small>
+                                <small class="holder">Maria F. Santos ✓</small>
+                            </div>
+                        </div>
+                        <a href="pages/public/features.html#ibans" class="feature-link">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Feature 2: Cartões de Cerâmica -->
+                    <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
+                        <div class="feature-icon-3d">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Cartões de Cerâmica</h3>
+                        <p>Cartões físicos em cerâmica com design exclusivo e entrega global</p>
+                        <div class="feature-demo">
+                            <div class="card-miniature">
+                                <div class="mini-chip"></div>
+                                <div class="mini-number">•••• 1234</div>
+                            </div>
+                        </div>
+                        <a href="pages/public/features.html#cards" class="feature-link">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Feature 3: 10% APY -->
+                    <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
+                        <div class="feature-icon-3d">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3>10% APY em Dólar</h3>
+                        <p>Seu dinheiro rendendo automaticamente em USD, creditado diariamente</p>
+                        <div class="feature-demo">
+                            <div class="yield-demo">
+                                <span class="yield-value">+10%</span>
+                                <span class="yield-label">a.a.</span>
+                            </div>
+                        </div>
+                        <a href="pages/public/features.html#yield" class="feature-link">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Feature 4: Cripto Nativo -->
+                    <div class="feature-card" data-aos="flip-left" data-aos-delay="400">
+                        <div class="feature-icon-3d">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <h3>Carteira On-Chain</h3>
+                        <p>Carteira de criptomoedas integrada com autocustódia real</p>
+                        <div class="feature-demo">
+                            <div class="crypto-demo">
+                                <span>₿ Ξ ◎</span>
+                            </div>
+                        </div>
+                        <a href="pages/public/features.html#crypto" class="feature-link">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Feature 5: Zero Tarifas -->
+                    <div class="feature-card" data-aos="flip-left" data-aos-delay="500">
+                        <div class="feature-icon-3d">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Zero Tarifas</h3>
+                        <p>Sem taxas de manutenção, transferências internacionais gratuitas</p>
+                        <div class="feature-demo">
+                            <div class="fees-demo">
+                                <span class="zero">R$ 0,00</span>
+                            </div>
+                        </div>
+                        <a href="pages/public/features.html#fees" class="feature-link">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Feature 6: Segurança Quântica -->
+                    <div class="feature-card" data-aos="flip-left" data-aos-delay="600">
+                        <div class="feature-icon-3d">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Segurança Quântica</h3>
+                        <p>Tecnologia MPC com chave fragmentada em 7 continentes</p>
+                        <div class="feature-demo">
+                            <div class="security-demo">
+                                <span>🔐 MPC</span>
+                            </div>
+                        </div>
+                        <a href="pages/public/features.html#security" class="feature-link">Saiba mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO IBAN (IGUAL WISE) -->
+        <section class="iban-showcase">
+            <div class="container">
+                <div class="iban-content" data-aos="zoom-in">
+                    <h2 class="section-title">Seus IBANs <span class="gradient-text">pessoais</span></h2>
+                    <p class="section-subtitle">Receba dinheiro como local em vários países com seu nome no IBAN</p>
+
+                    <div class="iban-cards-container">
+                        <!-- IBAN EURO -->
+                        <div class="iban-card-real">
+                            <div class="iban-card-header">
+                                <span class="currency-flag">🇪🇺</span>
+                                <span class="currency-name">Euro (EUR)</span>
+                                <span class="badge-verified">✓ Verificado</span>
+                            </div>
+                            <div class="iban-card-body">
+                                <div class="iban-row">
+                                    <span class="iban-label">IBAN:</span>
+                                    <code class="iban-code">DE12 3456 7890 1234 5678 90</code>
+                                    <button class="btn-copy-iban" onclick="copyToClipboard('DE12345678901234567890')">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </div>
+                                <div class="iban-row">
+                                    <span class="iban-label">Titular:</span>
+                                    <span class="iban-holder">Maria F. Santos</span>
+                                    <span class="verified-check"><i class="fas fa-check-circle"></i></span>
+                                </div>
+                                <div class="iban-row">
+                                    <span class="iban-label">SWIFT/BIC:</span>
+                                    <code class="iban-code">WALIDE22</code>
+                                </div>
+                                <div class="iban-row">
+                                    <span class="iban-label">Banco:</span>
+                                    <span class="iban-bank">Wali Bank Europe</span>
+                                </div>
+                            </div>
+                            <div class="iban-card-footer">
+                                <button class="btn-share">Compartilhar dados</button>
+                                <button class="btn-download">Baixar comprovante</button>
+                            </div>
+                        </div>
+
+                        <!-- IBAN LIBRA -->
+                        <div class="iban-card-real">
+                            <div class="iban-card-header">
+                                <span class="currency-flag">🇬🇧</span>
+                                <span class="currency-name">Libra (GBP)</span>
+                                <span class="badge-verified">✓ Verificado</span>
+                            </div>
+                            <div class="iban-card-body">
+                                <div class="iban-row">
+                                    <span class="iban-label">IBAN:</span>
+                                    <code class="iban-code">GB12 3456 7890 1234 5678 90</code>
+                                    <button class="btn-copy-iban" onclick="copyToClipboard('GB12345678901234567890')">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </div>
+                                <div class="iban-row">
+                                    <span class="iban-label">Titular:</span>
+                                    <span class="iban-holder">Maria F. Santos</span>
+                                    <span class="verified-check"><i class="fas fa-check-circle"></i></span>
+                                </div>
+                                <div class="iban-row">
+                                    <span class="iban-label">Sort Code:</span>
+                                    <code class="iban-code">12-34-56</code>
+                                </div>
+                                <div class="iban-row">
+                                    <span class="iban-label">Conta:</span>
+                                    <code class="iban-code">12345678</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="iban-note">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Ao fazer uma transferência, o banco do remetente verifica se o nome <strong>"Maria F. Santos"</strong> corresponde ao IBAN. É igual ao Wise!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PLANOS -->
+        <section class="pricing-section">
+            <div class="container">
+                <h2 class="section-title">Escolha seu <span class="gradient-text">caminho</span></h2>
+
+                <div class="pricing-grid">
+                    <!-- Plano Zero -->
+                    <div class="pricing-card" data-aos="fade-up">
+                        <div class="pricing-header">
+                            <span class="pricing-icon">🌄</span>
+                            <h3>Wali Zero</h3>
+                            <div class="pricing-price">
+                                <span class="price">R$ 0</span>
+                                <span class="period">/mês</span>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Conta global</li>
+                            <li><i class="fas fa-check"></i> IBAN em EUR, GBP, USD</li>
+                            <li><i class="fas fa-check"></i> Transferências gratuitas</li>
+                            <li><i class="fas fa-check"></i> 8% APY em dólar</li>
+                            <li><i class="fas fa-check"></i> Cartão virtual</li>
+                            <li class="disabled"><i class="fas fa-times"></i> Cartão físico</li>
+                            <li class="disabled"><i class="fas fa-times"></i> Cashback</li>
+                        </ul>
+                        <a href="pages/auth/signup.html?plan=zero" class="btn-outline btn-block">Começar grátis</a>
+                    </div>
+
+                    <!-- Plano One -->
+                    <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pricing-badge">MAIS POPULAR</div>
+                        <div class="pricing-header">
+                            <span class="pricing-icon">👁️</span>
+                            <h3>Wali One</h3>
+                            <div class="pricing-price">
+                                <span class="price">R$ 49</span>
+                                <span class="period">/mês</span>
+                            </div>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Tudo do Zero</li>
+                            <li><i class="fas fa-check"></i> 12% APY em dólar</li>
+                            <li><i class="fas fa-check"></i> Cartão de cerâmica físico</li>
+                            <li><i class="fas fa-check"></i> Cashback 4% em compras</li>
+                            <li><i class="fas fa-check"></i> Saques globais gratuitos</li>
+                            <li><i class="fas fa-check"></i> Suporte prioritário 24/7</li>
+                            <li><i class="fas fa-check"></i> Salas VIP em aeroportos</li>
+                        </ul>
+                        <a href="pages/auth/signup.html?plan=one" class="btn-primary btn-block">☥ Tornar-se Wali</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE DEPOIMENTOS -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 class="section-title">Quem já é <span class="gradient-text">Wali</span></h2>
+
+                <div class="testimonials-slider">
+                    <div class="testimonial-slide active">
+                        <div class="testimonial-content">
+                            <div class="testimonial-avatar">
+                                <img src="assets/images/avatar1.jpg" alt="Maria" onerror="this.src='https://ui-avatars.com/api/?name=Maria+Santos&background=C9A45B&color=fff'">
+                            </div>
+                            <div class="testimonial-text">
+                                <i class="fas fa-quote-left"></i>
+                                <p>Finalmente um banco com design incrível e que realmente funciona. Os IBANs com meu nome são iguais ao Wise, mas sem tarifas!</p>
+                                <h4>Maria Santos</h4>
+                                <span>Artista Plástica, Luanda</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER COMPLETO -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-eye-small"></div>
+                        <span>WALI BANK</span>
+                    </div>
+                    <p>O banco mais lindo do mundo</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Produtos</h4>
+                    <ul>
+                        <li><a href="pages/public/features.html#accounts">Conta Global</a></li>
+                        <li><a href="pages/public/features.html#cards">Cartões</a></li>
+                        <li><a href="pages/public/features.html#ibans">IBANs</a></li>
+                        <li><a href="pages/public/features.html#crypto">Cripto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Sobre</h4>
+                    <ul>
+                        <li><a href="pages/public/about.html">Sobre nós</a></li>
+                        <li><a href="pages/public/careers.html">Carreiras</a></li>
+                        <li><a href="pages/public/press.html">Imprensa</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Suporte</h4>
+                    <ul>
+                        <li><a href="pages/public/help.html">Ajuda</a></li>
+                        <li><a href="pages/public/contact.html">Contato</a></li>
+                        <li><a href="pages/public/status.html">Status</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="pages/public/terms.html">Termos</a></li>
+                        <li><a href="pages/public/privacy.html">Privacidade</a></li>
+                        <li><a href="pages/public/licenses.html">Licenças</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Wali Bank. Todos os direitos reservados.</p>
+                <p class="small">Licenciado em múltiplas jurisdições. Wali Bank Europe (Lituânia), Wali Bank UK (Londres)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/effects.js"></script>
+    <script>
+        // Inicializar AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            mirror: false
+        });
+
+        // Remover tela de carregamento
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 1000);
+            }, 2000);
+        });
+
+        // Função copiar
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('IBAN copiado!');
+            });
+        }
+
+        // Contadores animados
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 20);
+        }
+
+        // Iniciar contadores quando a seção aparecer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('statUsers'), 27432);
+                    animateCounter(document.getElementById('statCountries'), 89);
+                    animateCounter(document.getElementById('statFees'), 0);
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.hero-stats'));
+    </script>
+</body>
+</html>
